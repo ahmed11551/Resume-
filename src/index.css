@@ -1,0 +1,54 @@
+@import url('https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800;900&family=JetBrains+Mono:wght@400;500&display=swap');
+@import "tailwindcss";
+
+@theme {
+  --font-sans: "Inter", ui-sans-serif, system-ui, sans-serif;
+  --font-mono: "JetBrains Mono", ui-monospace, SFMono-Regular, monospace;
+
+  /* Sophisticated Dark Palette */
+  --color-dark-bg: #0A0A0F;
+  --color-dark-card: #111119;
+  --color-neon-cyan: #00F2FF;
+  --color-neon-purple: #BC13FE;
+  --color-neon-green: #00FF9D;
+  --color-text-dim: #8E9299;
+  --color-border-subtle: rgba(0, 242, 255, 0.15);
+}
+
+@layer base {
+  body {
+    @apply bg-dark-bg text-gray-300 font-sans antialiased selection:bg-neon-cyan/20 selection:text-neon-cyan;
+  }
+
+  h1, h2, h3, h4, h5, h6 {
+    @apply text-white font-black tracking-tighter;
+  }
+}
+
+@layer utilities {
+  .neon-border {
+    @apply border border-border-subtle bg-dark-card shadow-[0_0_15px_rgba(0,242,255,0.05)];
+  }
+
+  .neon-text-cyan {
+    @apply text-neon-cyan;
+    text-shadow: 0 0 8px rgba(0, 242, 255, 0.5);
+  }
+
+  .neon-text-purple {
+    @apply text-neon-purple;
+    text-shadow: 0 0 8px rgba(188, 19, 254, 0.5);
+  }
+
+  .glass-card {
+    @apply bg-dark-card/60 backdrop-blur-xl border border-white/5;
+  }
+
+  .tag {
+    @apply text-[10px] px-2 py-0.5 border border-neon-cyan text-neon-cyan rounded-full uppercase tracking-widest font-bold;
+  }
+}
+
+html {
+  scroll-behavior: smooth;
+}
